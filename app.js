@@ -224,6 +224,15 @@ function frame(ms) {
   sized = false;
   requestAnimationFrame(frame);
 }
+/* ---------- music ---------- */
+const music = $("music"), snd = $("sound"); music.volume = .7;
+music.onplay = () => snd.setAttribute("aria-pressed", "true"); music.onpause = () => snd.setAttribute("aria-pressed", "false");
+snd.onclick = () => music.paused ? music.play().catch(() => {}) : music.pause();
+document.addEventListener("visibilitychange", () => {              // quiet when the guest leaves, back when they return
+  if (document.hidden && !music.paused) { music.pause(); music.dataset.back = 1; }
+  else if (!document.hidden && music.dataset.back) { delete music.dataset.back; music.play().catch(() => {}); }
+});
+
 /* ---------- the bow and the doors ---------- */
 const gate = $("gate"), bow = $("bow").getContext("2d"), FR = 28, COL = 7; let sheet = null;
 const bowFrame = i => { if (!sheet) return; const w = sheet.width / COL, h = sheet.height / (FR / COL); bow.clearRect(0, 0, 460, 766); bow.drawImage(sheet, (i % COL) * w, Math.floor(i / COL) * h, w, h, 0, 0, 460, 766); };
@@ -234,6 +243,7 @@ function petals() {
 function open(quick) {
   if (gate.classList.contains("opening")) return;
   gate.classList.add("opening"); $("main").inert = false; scrollTo(0, 0); gate.tabIndex = -1;
+  if (!quick) music.play().catch(() => {});
   const go = calm || quick; let t0 = 0;
   const run = t => { t0 ||= t; const k = (t - t0) / 1350; bowFrame(Math.min(FR - 1, Math.floor(k * FR))); if (k < 1) requestAnimationFrame(run); else $("bow").style.visibility = "hidden"; };
   requestAnimationFrame(run);
@@ -251,6 +261,6 @@ let vw = innerWidth; addEventListener("resize", () => { measure(); if (innerWidt
 history.scrollRestoration = "manual";
 measure();
 (document.fonts ? Promise.all([document.fonts.load("700 40px Ruqaa", "محمد"), document.fonts.ready]) : Promise.resolve()).finally(letter);
-Promise.all([load("assets/bow.webp"), load("assets/wall.webp"), load("assets/door.webp")]).then(([s]) => { sheet = s; bowFrame(0); gate.classList.add("ready"); if (location.hash === "#open") open(true); });
+Promise.all([load("assets/bow.webp"), load("assets/wall.webp"), load("assets/door.webp")]).then(([s]) => { sheet = s; bowFrame(0); gate.classList.add("ready"); music.preload = "auto"; if (location.hash === "#open") open(true); });
 requestAnimationFrame(frame);
 }
