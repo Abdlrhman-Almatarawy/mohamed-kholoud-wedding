@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>زفاف محمد وخلود</title>
+<meta name="claude:search" content="Arabic wedding invitation for Mohamed and Kholoud. The guest unties a satin bow, pearl-inlaid doors open on sunset over the pyramids of Giza, and scrolling travels through the night to dawn. It shows the date, a real star map, a moon-phase calendar, a countdown and the way to the hall.">
+<meta name="description" content="ليلةٌ واحدة.. وحكايةُ خلود. السبت ١٦ يناير ٢٠٢٧، قاعة لامور، الهرم">
+<meta property="og:title" content="دعوة زفاف محمد وخلود">
+<meta property="og:description" content="السبت ١٦ يناير ٢٠٢٧، قاعة لامور، الهرم">
+<meta property="og:image" content="https://abdlrhman-almatarawy.github.io/mohamed-kholoud-wedding/assets/cover.jpg">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://abdlrhman-almatarawy.github.io/mohamed-kholoud-wedding/">
+<meta property="og:locale" content="ar_EG">
+<meta name="theme-color" content="#160d26">
+<link rel="icon" href="assets/moon.webp">
+<link rel="preload" href="assets/ruqaa-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<button id="gate" type="button" aria-label="افتح الدعوة">
+  <span class="set">
+    <span class="gap"></span>
+    <span class="doors"><span class="leaf a"></span><span class="leaf b"></span></span>
+    <img class="wall m l" src="assets/wall.webp" alt=""><img class="wall m r" src="assets/wall.webp" alt="">
+    <img class="wall" id="wall" src="assets/wall.webp" alt="">
+    <canvas id="bow" width="460" height="766"></canvas>
+  </span>
+  <span class="top">محمد و خلود</span>
+  <span class="hint">المس الشريط</span>
+</button>
+
+<canvas id="sky" aria-hidden="true"></canvas>
+<div class="land" id="land" aria-hidden="true">
+  <img src="assets/land-dusk.webp" alt=""><img src="assets/land-night.webp" alt=""><img src="assets/land-dawn.webp" alt="">
+</div>
+<canvas id="sparks" aria-hidden="true"></canvas>
+
+<main id="main" inert>
+  <section id="hero">
+    <p class="open-line">بسم الله نبدأ</p>
+    <h1 class="sr">دعوة زفاف محمد و خلود</h1>
+    <canvas id="names" aria-hidden="true"></canvas>
+    <p class="when" data-date></p>
+    <span class="cue" aria-hidden="true"></span>
+  </section>
+
+  <section id="verse">
+    <img class="fl tr" src="assets/cluster.webp" alt=""><img class="fl bl" src="assets/cluster.webp" alt="">
+    <p class="ayah rise">وَمِنۡ ءَايَٰتِهِۦٓ أَنۡ خَلَقَ لَكُم مِّنۡ أَنفُسِكُمۡ أَزۡوَٰجٗا لِّتَسۡكُنُوٓاْ إِلَيۡهَا وَجَعَلَ بَيۡنَكُم مَّوَدَّةٗ وَرَحۡمَةًۚ</p>
+    <p class="soft rise">سورة الروم، آية ٢١</p>
+  </section>
+
+  <section id="invite">
+    <div id="loop" aria-hidden="true"></div>
+    <h2 class="rise">ليلةٌ واحدة..<br>وحكايةُ خلود</h2>
+    <p class="big rise">بكل الحب ندعوكم لمشاركتنا فرحة العمر في حفل زفاف <b>محمد و خلود</b> ففرحتنا لا تكتمل إلا بكم</p>
+  </section>
+
+  <section id="chart">
+    <h2 class="rise">سماء ليلتنا</h2>
+    <div class="dome" id="dome"><svg id="lines" viewBox="-1 -1 2 2" role="img" aria-label="خريطة النجوم والقمر فوق الجيزة ليلة الزفاف"></svg><canvas id="domemoon" aria-hidden="true"></canvas></div>
+    <div class="chips" id="chips" role="group" aria-label="الكوكبات"></div>
+  </section>
+
+  <section id="date">
+    <h2 class="rise">يناير ٢٠٢٧</h2>
+    <div class="cal rise" id="cal"></div>
+  </section>
+
+  <section id="count">
+    <canvas id="moon" aria-hidden="true"></canvas>
+    <h2 id="cd-title">باقي على يوم الفرح</h2>
+    <div class="timer" id="timer" role="timer"></div>
+    <a class="btn line" id="gcal" target="_blank" rel="noopener">أضف الموعد للتقويم</a>
+  </section>
+
+  <section id="hall">
+    <div id="strands" aria-hidden="true"></div>
+    <div class="info">
+      <h2 class="rise">قاعة لامور</h2>
+      <p class="soft rise">طريق المنصورية، الهرم، الجيزة</p>
+      <p class="rise" data-date></p>
+      <a class="btn" id="map" target="_blank" rel="noopener">الطريق إلى القاعة</a>
+    </div>
+    <img class="facade" src="assets/hall.webp" alt="رسم لواجهة قاعة لامور مضاءة ليلًا والورد على مدخلها">
+  </section>
+
+  <section id="dawn">
+    <p class="pair rise">محمد و خلود</p>
+    <p class="when rise" id="bye">في انتظاركم</p>
+  </section>
+</main>
+
+
+<script src="assets/sky.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
