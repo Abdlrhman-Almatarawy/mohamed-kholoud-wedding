@@ -3,7 +3,8 @@
 /* ===== Everything you may need to change ===== */
 const EVENT = {
   date: "2027-01-16",
-  time: null,                       // when known, 24h, e.g. "19:00": shows on the page, in the countdown and calendar
+  time: "19:00",                    // start, 24h; null hides the time everywhere
+  end: "23:00",                     // finish, 24h, same evening
   map: "https://maps.app.goo.gl/Meo9ND3Mr6ZNUEe36",
   title: "زفاف محمد وخلود",
   place: "قاعة لامور، طريق المنصورية، الهرم، الجيزة"
@@ -22,10 +23,11 @@ const start = new Date(EVENT.date + "T" + (EVENT.time || "00:00") + ":00+02:00")
   const [y, m, d] = EVENT.date.split("-").map(Number), wd = ["الأحد","الاثنين","الثلاثاء","الأربعاء","الخميس","الجمعة","السبت"][new Date(Date.UTC(y, m - 1, d)).getUTCDay()];
   const mo = ["يناير","فبراير","مارس","أبريل","مايو","يونيو","يوليو","أغسطس","سبتمبر","أكتوبر","نوفمبر","ديسمبر"][m - 1];
   let t = `${wd} ${ar(d)} ${mo} ${ar(y)}`;
-  if (EVENT.time) { const [h, mi] = EVENT.time.split(":").map(Number); t += `، الساعة ${ar(h % 12 || 12)}${mi ? ":" + ar(String(mi).padStart(2, 0)) : ""} ${h < 12 ? "صباحًا" : "مساءً"}`; }
+  const clock = x => { const [h, mi] = x.split(":").map(Number); return ar(h % 12 || 12) + (mi ? ":" + ar(String(mi).padStart(2, 0)) : ""); };
+  if (EVENT.time) t += `\nمن ${clock(EVENT.time)} إلى ${clock(EVENT.end)} مساءً`;
   document.querySelectorAll("[data-date]").forEach(e => e.textContent = t);
   const z = x => x.toISOString().replace(/[-:]|\.\d+/g, ""), day = x => new Date(Date.UTC(y, m - 1, d + x)).toISOString().slice(0, 10).replace(/-/g, "");
-  const dates = EVENT.time ? z(start) + "/" + z(new Date(+start + 5 * 36e5)) : day(0) + "/" + day(1);
+  const dates = EVENT.time ? z(start) + "/" + z(new Date(EVENT.date + "T" + EVENT.end + ":00+02:00")) : day(0) + "/" + day(1);
   $("gcal").href = "https://calendar.google.com/calendar/render?action=TEMPLATE&text=" + encodeURIComponent(EVENT.title) + "&dates=" + dates + "&location=" + encodeURIComponent(EVENT.place) + "&details=" + encodeURIComponent(EVENT.map);
   $("map").href = EVENT.map;
   $("timer").innerHTML = ["يوم", "ساعة", "دقيقة", "ثانية"].map(u => `<div><span></span><small>${u}</small></div>`).join("");
